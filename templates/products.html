@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Stock / Products</h2>
+<div class="card p-3 mb-3">
+  <form method="post" class="row g-2">
+    <div class="col-md-3"><input class="form-control" name="name" placeholder="Product name" required></div>
+    <div class="col-md-2"><input class="form-control" name="sku" placeholder="SKU"></div>
+    <div class="col-md-1"><input class="form-control" name="hsn" placeholder="HSN"></div>
+    <div class="col-md-1"><input class="form-control" name="unit" value="PCS"></div>
+    <div class="col-md-2"><input class="form-control" name="purchase_price" placeholder="Purchase price"></div>
+    <div class="col-md-2"><input class="form-control" name="sale_price" placeholder="Sale price"></div>
+    <div class="col-md-1"><input class="form-control" name="gst_rate" placeholder="GST %"></div>
+    <div class="col-md-2"><input class="form-control" name="stock" placeholder="Opening stock"></div>
+    <div class="col-md-2"><button class="btn btn-primary">Add Product</button></div>
+  </form>
+</div>
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Product</th><th>SKU</th><th>GST</th><th>Purchase</th><th>Sale</th><th>Stock</th><th>Adjust</th><th>Actions</th></tr></thead>
+      <tbody>
+      {% for p in products %}
+      <tr>
+        <td>{{p.name}}</td><td>{{p.sku or '-'}}</td><td>{{p.gst_rate}}%</td><td>₹{{p.purchase_price}}</td><td>₹{{p.sale_price}}</td>
+        <td><b>{{p.stock}} {{p.unit}}</b></td>
+        <td>
+          <form method="post" action="/products/{{p.id}}/adjust" class="d-flex gap-1">
+            <input class="form-control form-control-sm" style="width:90px" name="qty" placeholder="Qty" required>
+            <select class="form-select form-select-sm" name="direction"><option value="in">+</option><option value="out">−</option></select>
+            <button class="btn btn-sm btn-outline-secondary">Save</button>
+          </form>
+        </td>
+        <td>
+          <div class="d-flex gap-1">
+            <a class="btn btn-sm btn-primary" href="{{ url_for('product_edit', id=p.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('product_delete', id=p.id) }}" onsubmit="return confirm('Delete this product? If it has old transactions, it will be archived to preserve your accounting history.');">
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% else %}<tr><td colspan="8" class="text-center text-muted py-4">No products found.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

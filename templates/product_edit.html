@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Edit Product</h2>
+  <a class="btn btn-outline-secondary" href="{{ url_for('products') }}">Back to Stock</a>
+</div>
+<div class="card p-4">
+  <form method="post" class="row g-3">
+    <div class="col-md-6"><label class="form-label">Product Name</label><input class="form-control" name="name" value="{{p.name}}" required></div>
+    <div class="col-md-3"><label class="form-label">SKU</label><input class="form-control" name="sku" value="{{p.sku or ''}}"></div>
+    <div class="col-md-3"><label class="form-label">HSN</label><input class="form-control" name="hsn" value="{{p.hsn or ''}}"></div>
+    <div class="col-md-3"><label class="form-label">Unit</label><input class="form-control" name="unit" value="{{p.unit or 'PCS'}}"></div>
+    <div class="col-md-3"><label class="form-label">Purchase Price</label><input class="form-control" name="purchase_price" value="{{p.purchase_price}}"></div>
+    <div class="col-md-3"><label class="form-label">Sale Price</label><input class="form-control" name="sale_price" value="{{p.sale_price}}"></div>
+    <div class="col-md-3"><label class="form-label">GST %</label><input class="form-control" name="gst_rate" value="{{p.gst_rate}}"></div>
+    <div class="col-12"><div class="alert alert-info mb-0">Current stock: <strong>{{p.stock}} {{p.unit}}</strong>. Stock quantity is changed from the Stock Adjustment control, not by editing product details.</div></div>
+    <div class="col-12"><button class="btn btn-primary">Save Changes</button> <a class="btn btn-outline-secondary" href="{{ url_for('products') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}
